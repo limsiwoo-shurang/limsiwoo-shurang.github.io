@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<title>SHU:RANG Sydney Booking</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+
+:root{
+  color-scheme:light dark;
+  --bg:#FAF7F2;
+  --bg2:#FFFDF9;
+  --linen:#F3ECE3;
+  --sel:#FBF4EC;
+  --ink:#2C2623;
+  --ink2:#5E534B;
+  --muted:#9A8B7D;
+  --line:#E6DBCC;
+  --line2:#EFE7DB;
+  --gold:#B5927A;
+  --gold-deep:#97765F;
+  --gold-soft:#F0E3D5;
+  --on-ink:#FBF6EF;
+  --f-d:"Bodoni Moda","Hahmlet","Didot",serif;
+  --f-b:"Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(44,38,35,.04),0 12px 34px rgba(44,38,35,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#141110;
+    --bg2:#1B1715;
+    --linen:#221D19;
+    --sel:#241E19;
+    --ink:#F2EAE0;
+    --ink2:#C6B8AB;
+    --muted:#8F8174;
+    --line:#332B25;
+    --line2:#29221E;
+    --gold:#D5AC8F;
+    --gold-deep:#E0BCA1;
+    --gold-soft:#2C231C;
+    --on-ink:#171310;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 34px rgba(0,0,0,.32);
+  }
+}
+
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(130% 58% at 50% -12%,var(--bg2) 0%,rgba(255,255,255,0) 62%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:var(--f-b);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  overscroll-behavior-y:contain;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+button{font-family:inherit;color:inherit}
+a{color:inherit}
+
+.shell{
+  max-width:560px;
+  margin:0 auto;
+  padding:calc(20px + env(safe-area-inset-top)) 20px 0;
+}
+
+/* ============ HERO ============ */
+.hero{padding-top:6px}
+.kicker{
+  margin:0;text-align:center;
+  font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;
+}
+.brand{
+  margin:12px 0 0;text-align:center;
+  font-family:var(--f-d);font-weight:400;
+  font-size:clamp(37px,11.4vw,54px);
+  letter-spacing:.14em;text-indent:.14em;
+  line-height:.95;color:var(--ink);
+}
+.brand-sub{
+  margin:8px 0 0;text-align:center;
+  font-family:var(--f-d);font-size:13px;letter-spacing:.62em;text-indent:.62em;
+  color:var(--gold-deep);
+}
+.arc{display:block;margin:14px auto 0;width:170px;color:var(--gold);opacity:.55}
+.hero-rule{
+  height:1px;margin:18px 0 0;
+  background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent);
+}
+
+.invite{
+  position:relative;margin-top:20px;
+  border:1px solid var(--line);
+  background:var(--bg2);
+  background:color-mix(in srgb,var(--bg2) 72%,transparent);
+  padding:20px 18px 18px;text-align:center;
+}
+.invite::before,.invite::after{
+  content:"";position:absolute;width:7px;height:7px;border:1px solid var(--gold);
+  top:-1px;background:var(--bg);
+}
+.invite::before{left:-1px;border-right:0;border-bottom:0}
+.invite::after{right:-1px;border-left:0;border-bottom:0}
+.inv-top{margin:0;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep)}
+.inv-place{
+  margin:9px 0 0;font-family:var(--f-d);font-size:26px;letter-spacing:.16em;text-indent:.16em;
+  line-height:1.1;
+}
+.inv-addr{margin:5px 0 0;font-size:11.5px;color:var(--ink2);letter-spacing:.02em}
+.inv-sep{width:34px;height:1px;background:var(--line);margin:15px auto}
+.inv-lbl{margin:0;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.inv-dates{
+  margin:7px 0 0;font-family:var(--f-d);font-size:19px;letter-spacing:.06em;
+  color:var(--ink);
+}
+.inv-note{margin:8px 0 0;font-size:11px;color:var(--muted);letter-spacing:.03em}
+
+.badge{
+  display:table;margin:16px auto 0;
+  border:1px solid var(--gold);border-radius:999px;
+  padding:6px 15px 5px;
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold-deep);background:var(--gold-soft);
+  font-weight:600;
+}
+.same-day{
+  margin-top:14px;padding:13px 12px 14px;text-align:center;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--gold-soft);
+  background:color-mix(in srgb,var(--gold-soft) 38%,transparent);
+}
+.sd-lbl{
+  margin:0;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold-deep);font-weight:600;
+}
+.sd-txt{
+  margin:7px auto 0;max-width:36ch;
+  font-size:12px;line-height:1.6;color:var(--ink2);letter-spacing:.005em;
+}
+.dep-note{
+  margin:-8px 0 10px;text-align:center;
+  font-size:11.5px;line-height:1.6;color:var(--ink2);letter-spacing:.01em;
+}
+.sd-est{
+  margin:0 0 20px;text-align:center;
+  font-size:11.5px;line-height:1.55;color:var(--gold-deep);letter-spacing:.01em;
+}
+
+/* ============ SECTIONS ============ */
+section{margin-top:0;padding-top:38px}
+.sec-h{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.sec-num{font-family:var(--f-d);font-size:12px;letter-spacing:.06em;color:var(--gold);flex:none}
+.sec-h h2{
+  margin:0;font-family:var(--f-d);font-weight:400;min-width:0;
+  font-size:clamp(16px,4.6vw,19px);letter-spacing:.09em;text-transform:uppercase;line-height:1.25;
+  text-wrap:balance;
+}
+.sec-note{margin:10px 0 18px;font-size:12.5px;color:var(--ink2);line-height:1.6;max-width:46ch}
+.sec-note em{font-style:normal;color:var(--gold-deep);font-weight:600}
+
+/* ============ TREATMENTS ============ */
+.grp{
+  margin:20px 0 9px;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--muted);
+}
+.grp:first-child{margin-top:0}
+.treat{
+  border:1px solid var(--line);
+  background:var(--bg2);
+  background:color-mix(in srgb,var(--bg2) 62%,transparent);
+  margin-bottom:9px;
+  transition:border-color .18s ease,background .18s ease;
+}
+.t-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"n p" "d k";
+  gap:2px 14px;width:100%;text-align:left;
+  background:none;border:0;padding:14px 15px 13px;cursor:pointer;
+}
+.t-name{grid-area:n;font-weight:600;font-size:14.5px;letter-spacing:.01em}
+.t-price{grid-area:p;font-family:var(--f-d);font-size:16px;letter-spacing:.02em;color:var(--ink2);white-space:nowrap}
+.t-desc{grid-area:d;font-size:12px;color:var(--muted);line-height:1.45;padding-right:4px}
+.t-tick{
+  grid-area:k;justify-self:end;align-self:center;
+  width:17px;height:17px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:9px;color:transparent;
+  transition:background .18s ease,border-color .18s ease;
+}
+.treat[data-sel="1"]{border-color:var(--gold);background:var(--sel)}
+.treat[data-sel="1"] .t-price{color:var(--gold-deep)}
+.treat[data-sel="1"] .t-tick{background:var(--gold);border-color:var(--gold);color:#fff}
+.t-opts{
+  display:none;flex-wrap:wrap;gap:7px;
+  padding:12px 15px 14px;border-top:1px dashed var(--line2);
+}
+.treat[data-sel="1"] .t-opts{display:flex}
+.chip{
+  appearance:none;background:transparent;border:1px solid var(--line);
+  border-radius:999px;padding:7px 12px;font-size:11.5px;
+  cursor:pointer;letter-spacing:.01em;color:var(--ink2);
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.chip b{font-weight:600;color:var(--gold-deep);margin-left:3px;font-family:var(--f-d);font-size:12px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.chip[aria-pressed="true"] b{color:inherit;opacity:.7}
+
+/* ============ DATES ============ */
+.pick-lbl{margin:18px 0 9px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.pick-lbl:first-of-type{margin-top:0}
+.pick-lbl span{color:var(--gold);letter-spacing:.1em}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;min-width:0}
+.day{
+  appearance:none;border:1px solid var(--line);background:var(--bg2);
+  background:color-mix(in srgb,var(--bg2) 62%,transparent);
+  padding:11px 2px 10px;cursor:pointer;text-align:center;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.day span{display:block;font-size:8.5px;letter-spacing:.14em;color:var(--muted)}
+.day b{display:block;font-family:var(--f-d);font-weight:400;font-size:20px;line-height:1.25;margin-top:2px}
+.day[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.day[aria-pressed="true"] span{color:var(--on-ink);opacity:.55}
+.day[aria-pressed="true"] b{color:var(--on-ink)}
+.times{display:grid;grid-template-columns:1fr;gap:7px}
+.time{
+  appearance:none;border:1px solid var(--line);background:var(--bg2);
+  background:color-mix(in srgb,var(--bg2) 62%,transparent);
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;
+  padding:12px 14px;cursor:pointer;text-align:left;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.time b{font-size:13px;font-weight:600;letter-spacing:.01em}
+.time span{font-size:10.5px;color:var(--muted);letter-spacing:.02em;text-align:right}
+.time[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+.time[aria-pressed="true"] b{color:var(--gold-deep)}
+.time[aria-pressed="true"] span{color:var(--ink2)}
+
+/* ============ FIELDS ============ */
+.field{margin-bottom:20px}
+.field > label,.f-lbl{
+  display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;
+}
+.field input[type=text],.field input[type=tel],.field input[type=date],.field textarea{
+  width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;
+  font-family:inherit;font-size:15.5px;color:var(--ink);
+  padding:7px 1px 9px;border-radius:0;appearance:none;
+}
+.field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--gold)}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.75;font-size:14px}
+.field textarea{resize:vertical;min-height:60px;border:1px solid var(--line);padding:10px 12px;font-size:14px;line-height:1.5}
+.field textarea:focus{border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.hint{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+.hours-note{margin-top:11px;font-size:12px;color:var(--ink2);letter-spacing:.01em}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ============ PHOTO ============ */
+.drop{
+  border:1px dashed var(--line);background:var(--linen);
+  background:color-mix(in srgb,var(--linen) 45%,transparent);
+  padding:18px 16px;text-align:center;cursor:pointer;display:block;
+}
+.drop svg{color:var(--gold);opacity:.9}
+.drop b{display:block;margin-top:8px;font-size:13px;font-weight:600}
+.drop span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px;min-width:0}
+.thumb{position:relative;aspect-ratio:1/1;border:1px solid var(--line);overflow:hidden;background:var(--linen)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{
+  position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;
+  border:0;background:rgba(20,17,15,.62);color:#fff;font-size:11px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;padding:0;
+}
+
+/* ============ ACCORDION ============ */
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{
+  list-style:none;cursor:pointer;padding:15px 2px;
+  display:flex;align-items:center;gap:12px;
+  font-size:13.5px;font-weight:600;letter-spacing:.01em;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{
+  content:"+";font-family:var(--f-d);font-size:16px;color:var(--gold);
+  width:12px;flex:none;line-height:1;
+}
+details[open] summary::before{content:"–"}
+.acc-body{padding:0 2px 17px 24px;font-size:12.5px;color:var(--ink2);line-height:1.65}
+.acc-body p{margin:0 0 8px}
+.acc-body p:last-child{margin-bottom:0}
+.acc-body b{color:var(--ink);font-weight:600}
+
+/* ============ SUMMARY / SEND ============ */
+.estimate{
+  border:1px solid var(--line);background:var(--linen);
+  background:color-mix(in srgb,var(--linen) 40%,transparent);
+  padding:16px 16px 14px;margin-bottom:20px;
+}
+.est-row{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;color:var(--ink2);padding:3px 0}
+.est-row b{font-weight:600;font-family:var(--f-d);font-size:14px;color:var(--ink)}
+.est-total{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  border-top:1px solid var(--line);margin-top:10px;padding-top:11px;
+}
+.est-total span{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.est-total b{font-family:var(--f-d);font-weight:400;font-size:26px;letter-spacing:.02em;color:var(--ink)}
+.est-save{color:var(--gold-deep);font-weight:600}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);
+  padding:15px 16px;font-size:13.5px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer;text-decoration:none;
+  transition:opacity .16s ease,transform .12s ease;
+}
+.btn:active{transform:scale(.994)}
+.btn + .btn{margin-top:9px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn svg{flex:none}
+.wa-note{margin:12px 0 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+.dm{
+  display:block;text-align:center;margin-top:22px;font-size:12.5px;
+  color:var(--gold-deep);text-decoration:none;letter-spacing:.04em;
+}
+.dm b{font-weight:600}
+
+.card-copy{
+  margin-top:16px;border:1px solid var(--gold);background:var(--sel);
+  padding:15px 16px;
+}
+.card-copy .cc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.card-copy .cc-top span{
+  font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;
+}
+.card-copy pre{
+  margin:0;font-family:"JetBrains Mono",var(--f-b);font-size:11.5px;line-height:1.7;
+  white-space:pre-wrap;word-break:break-word;color:var(--ink);
+  max-height:260px;overflow:auto;-webkit-overflow-scrolling:touch;
+  -webkit-user-select:text;user-select:text;cursor:text;
+}
+.card-copy .cc-hint{
+  margin:10px 0 0;font-size:11px;color:var(--ink2);line-height:1.55;
+  border-top:1px dashed var(--line);padding-top:9px;
+}
+.warn{margin:10px 0 0;font-size:11.5px;color:var(--gold-deep);text-align:center;line-height:1.5}
+.reset{
+  display:block;margin:26px auto 0;background:none;border:0;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  cursor:pointer;padding:8px;text-decoration:underline;text-underline-offset:3px;
+}
+
+footer{
+  margin-top:34px;padding:20px 0 26px;border-top:1px solid var(--line);
+  text-align:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  line-height:2;
+}
+
+/* ============ TOTAL BAR ============ */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:var(--bg2);
+  background:color-mix(in srgb,var(--bg2) 92%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  transform:translateY(130%);transition:transform .28s cubic-bezier(.3,.9,.3,1);
+}
+.bar[data-on="1"]{transform:translateY(0)}
+.bar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar-l{min-width:0}
+.bar-k{display:block;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.bar-v{display:block;font-family:var(--f-d);font-size:21px;line-height:1.25;letter-spacing:.02em}
+.bar-s{display:block;font-size:10px;color:var(--gold-deep);letter-spacing:.03em;line-height:1.4}
+.bar-btn{
+  flex:none;text-decoration:none;background:var(--ink);color:var(--on-ink);
+  border:1px solid var(--ink);padding:11px 20px;font-size:11px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+
+/* ============ WIDE ============ */
+@media (min-width:880px){
+  body{padding-bottom:110px}
+  .shell{max-width:1040px;padding:44px 40px 0;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:0 64px;align-items:start}
+  .hero{position:sticky;top:44px;padding-top:0}
+  .form-col{padding-bottom:20px}
+  .brand{font-size:52px}
+  .inv-dates{font-size:21px}
+  .bar{padding:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:0}
+  .bar[data-on="0"]{opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .bar-in{
+    max-width:1040px;padding:13px 24px;
+    background:var(--bg2);
+    background:color-mix(in srgb,var(--bg2) 95%,transparent);
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .bar-v{font-size:23px}
+  .bar-btn{padding:12px 26px}
+  section:first-of-type{padding-top:0}
+  section:first-of-type .sec-h{border-top:0;padding-top:0}
+  .treat:hover{border-color:var(--gold)}
+  .card-copy pre{max-height:340px}
+}
+@media (prefers-color-scheme:dark){
+  input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.75)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <header class="hero">
+    <p class="kicker">Seoul Master Artist</p>
+    <h1 class="brand">SHU:RANG</h1>
+    <p class="brand-sub">BROW</p>
+
+    <svg class="arc" viewBox="0 0 200 74" fill="none" aria-hidden="true">
+      <path d="M8 62C42 30 96 16 148 26c18 3.5 32 10 43 19" stroke="currentColor" stroke-width="1"/>
+      <path d="M40 50c4-6 9-11 15-15M58 41c4-5 9-9 15-12M78 34c4-4 9-7 14-9M99 29c4-3 9-5 14-6M120 26c5-2 10-3 15-3" stroke="currentColor" stroke-width=".8" stroke-linecap="round"/>
+    </svg>
+
+    <div class="hero-rule"></div>
+
+    <div class="invite">
+      <p class="inv-top">Sydney Pop-up</p>
+      <p class="inv-place">CHATSWOOD</p>
+      <p class="inv-addr">7 Railway St, Chatswood NSW 2067</p>
+      <div class="inv-sep"></div>
+      <p class="inv-lbl">Available Dates</p>
+      <p class="inv-dates">Jan 7 – Jan 11, 2027</p>
+      <p class="inv-note">Pop-up Jan 4 – 13 · limited slots left</p>
+    </div>
+
+    <p class="badge">Sydney Pop-up · Jan 2027</p>
+
+    <div class="same-day">
+      <p class="sd-lbl">Same-Day Booking</p>
+      <p class="sd-txt">Special discount available when you confirm your booking on the same day you inquire — please ask us via DM or WhatsApp!</p>
+    </div>
+  </header>
+
+  <div class="form-col">
+
+    <!-- ===== 01 TREATMENTS ===== -->
+    <section id="treatments">
+      <div class="sec-h"><span class="sec-num">01</span><h2>Treatments</h2></div>
+      <p class="sec-note">Choose one or more — all prices are in AUD. Two treatments save <em>A$20</em>, three or more save <em>A$40</em>, applied to your estimate automatically.</p>
+      <div id="treatList"></div>
+    </section>
+
+    <!-- ===== 02 DATES ===== -->
+    <section id="dates">
+      <div class="sec-h"><span class="sec-num">02</span><h2>Your Preferred Time</h2></div>
+      <p class="sec-note">Appointments are available Jan 7 – Jan 11 only. Two date options help us find you a slot — the second one is optional.</p>
+
+      <p class="pick-lbl">Date <span>· 1st choice</span></p>
+      <div class="days" id="days1"></div>
+
+      <p class="pick-lbl">Date <span>· 2nd choice</span></p>
+      <div class="days" id="days2"></div>
+
+      <p class="pick-lbl">Time window <span>· choose all that suit you</span></p>
+      <div class="times">
+        <button type="button" class="time" data-time="Morning" aria-pressed="false">
+          <b>Morning</b><span>9:00 AM – 12:00 PM</span>
+        </button>
+        <button type="button" class="time" data-time="Afternoon" aria-pressed="false">
+          <b>Afternoon</b><span>12:00 PM – 5:00 PM</span>
+        </button>
+        <button type="button" class="time" data-time="Evening" aria-pressed="false">
+          <b>Evening</b><span>5:00 PM – 8:00 PM · Last slot 8:00 PM</span>
+        </button>
+      </div>
+      <p class="hint hours-note">Operating Hours: 9:00 AM – 8:00 PM (Last appointment at 8:00 PM)</p>
+    </section>
+
+    <!-- ===== 03 DETAILS ===== -->
+    <section id="details">
+      <div class="sec-h"><span class="sec-num">03</span><h2>A Little About You</h2></div>
+      <p class="sec-note">This is the same information as our booking form. Please answer honestly — it helps us prepare the right pigment and timing for your skin.</p>
+
+      <div class="field">
+        <label for="fname">Full Name</label>
+        <input type="text" id="fname" autocomplete="name" placeholder="First and last name">
+      </div>
+
+      <div class="field">
+        <p class="f-lbl">Gender</p>
+        <div class="chips" id="genderChips">
+          <button type="button" class="chip" data-gender="Female" aria-pressed="false">Female</button>
+          <button type="button" class="chip" data-gender="Male" aria-pressed="false">Male</button>
+          <button type="button" class="chip" data-gender="Other" aria-pressed="false">Other</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob">
+      </div>
+
+      <div class="field">
+        <label for="phone">Contact Number (WhatsApp / Mobile)</label>
+        <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="+61 4xx xxx xxx">
+      </div>
+
+      <div class="field">
+        <p class="f-lbl">How You Found Us</p>
+        <div class="chips" id="foundChips">
+          <button type="button" class="chip" data-found="Instagram" aria-pressed="false">Instagram</button>
+          <button type="button" class="chip" data-found="Friend" aria-pressed="false">Friend</button>
+          <button type="button" class="chip" data-found="Other" aria-pressed="false">Other</button>
+        </div>
+        <input type="text" id="foundOther" placeholder="Where did you hear about us?" hidden style="margin-top:10px">
+      </div>
+
+      <div class="field">
+        <p class="f-lbl">Are you currently taking any medication?</p>
+        <div class="chips" id="medChips">
+          <button type="button" class="chip" data-med="No" aria-pressed="false">No</button>
+          <button type="button" class="chip" data-med="Yes" aria-pressed="false">Yes</button>
+        </div>
+        <div id="medBox" hidden style="margin-top:10px">
+          <textarea id="medText" placeholder="Please tell us what you are taking, and for how long"></textarea>
+        </div>
+        <p class="hint">Some medication (for example blood thinners or retinoids) can affect healing and pigment retention.</p>
+      </div>
+
+      <div class="field">
+        <p class="f-lbl">Bare-face Photo</p>
+        <label class="drop" for="photoInput">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2c.5 0 .9-.3 1.1-.7l.5-1c.2-.4.6-.7 1.1-.7h4.2c.5 0 .9.3 1.1.7l.5 1c.2.4.6.7 1.1.7h1.2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-8Z"/>
+            <circle cx="12" cy="12.5" r="3.4"/>
+          </svg>
+          <b>Add photos</b>
+          <span>Good lighting, bare face without makeup.<br>Front view, plus a close-up of the area you would like treated.</span>
+        </label>
+        <input type="file" id="photoInput" class="vh" accept="image/*" multiple>
+        <div class="thumbs" id="thumbs"></div>
+        <p class="hint">Photos stay on your phone — they are sent with your booking message, not uploaded here.</p>
+      </div>
+    </section>
+
+    <!-- ===== 04 NOTES ===== -->
+    <section id="notes">
+      <div class="sec-h"><span class="sec-num">04</span><h2>Deposit &amp; Good To Know</h2></div>
+
+      <details open>
+        <summary>Booking deposit</summary>
+        <div class="acc-body">
+          <p>Once you submit this reservation form, we will send you the deposit details. Your booking is officially confirmed only after the deposit is received.</p>
+          <p>Australian bank transfer or PayPal, whichever is easier for you.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>On the day</summary>
+        <div class="acc-body">
+          <p>Please bring the <b>full treatment fee in cash</b> on your appointment day.</p>
+          <p>Your deposit is returned to you once the procedure is complete.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Arrival &amp; late policy</summary>
+        <div class="acc-body">
+          <p>Each slot is reserved for you alone, so please arrive on time.</p>
+          <p>If you are more than <b>15 minutes late</b>, we may need to shorten or reschedule your treatment. A no-show without notice means the deposit cannot be returned.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Photos &amp; Instagram</summary>
+        <div class="acc-body">
+          <p>We take before and after photos for your own record, and may share them on Instagram <b>@shurang_brow</b>.</p>
+          <p>If you would rather not be posted, just tell us — it is no problem at all.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Rates</summary>
+        <div class="acc-body">
+          <p>The prices above are our <b>regular Sydney pop-up rates</b> for January 2027. All amounts are in Australian dollars (AUD).</p>
+          <p>Add-on options (for example dark lip correction or a brow correction) are listed under each treatment and are added to its price.</p>
+          <p>If you are booking more than one treatment, the multi-treatment saving is applied once to your total: <b>−A$20 for two treatments, −A$40 for three or more</b>.</p>
+          <p>A <b>same-day booking discount</b> is available separately when you confirm on the same day you inquire — just ask us by DM or WhatsApp.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== SEND ===== -->
+    <section id="send">
+      <div class="sec-h"><span class="sec-num">05</span><h2>Your Booking</h2></div>
+      <p class="sec-note">Check your estimate, then copy the form or send it to us on WhatsApp. We reply with the deposit details and confirm your slot.</p>
+
+      <div class="estimate">
+        <div class="est-row"><span>Treatments</span><b id="estCount">0</b></div>
+        <div class="est-row"><span>Subtotal</span><b id="estSub">A$0</b></div>
+        <div class="est-row" id="estSaveRow" hidden><span>Multiple-treatment saving</span><b class="est-save" id="estSave">−A$0</b></div>
+        <div class="est-total"><span>Estimated total</span><b id="estTotal">A$0</b></div>
+      </div>
+      <p class="dep-note">Once you submit this reservation form, we will send you the deposit details. Your booking is officially confirmed only after the deposit is received.</p>
+      <p class="sd-est">Confirming on the day you inquire? A same-day booking discount is available — just ask us.</p>
+
+      <button type="button" class="btn" id="copyBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="9" y="9" width="11" height="11" rx="1.6"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/>
+        </svg>
+        Copy Booking Form
+      </button>
+
+      <a class="btn ghost" id="waBtn" href="https://wa.me/821072773429">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2Zm0 1.8a8.1 8.1 0 1 1-4.2 15l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 0 1 12 3.8Zm-3.3 4c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.3 3.8 2.1.8 2.5.7 3 .6.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.4l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.5-.6.4-.6v-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5Z"/>
+        </svg>
+        Send via WhatsApp
+      </a>
+
+      <p class="wa-note">WhatsApp <b style="font-weight:600;color:var(--ink2)">+82 10 7277 3429</b> · every question is welcome.</p>
+      <a class="dm" href="https://instagram.com/shurang_brow">DM <b>@shurang_brow</b> on Instagram &nbsp;→</a>
+
+      <div class="card-copy" id="copyCard" hidden>
+        <div class="cc-top">
+          <span id="copyCardLbl">Booking form</span>
+          <span id="copyState" style="color:var(--muted)">Ready to paste</span>
+        </div>
+        <pre id="copyText"></pre>
+        <p class="cc-hint" id="copyHint" hidden>Press and hold the text above → Select All → Copy, then paste it into WhatsApp or a DM.</p>
+      </div>
+      <p class="warn" id="warn" hidden></p>
+
+      <button type="button" class="reset" id="resetBtn">Start over</button>
+    </section>
+
+    <footer>
+      SHU:RANG BROW · @shurang_brow<br>
+      Chatswood, Sydney · Jan 4 – 13, 2027
+    </footer>
+  </div>
+</div>
+
+<div class="bar" id="bar" data-on="0">
+  <div class="bar-in">
+    <div class="bar-l">
+      <span class="bar-k">Estimated total</span>
+      <span class="bar-v" id="barTotal">A$0</span>
+      <span class="bar-s" id="barSave">Select a treatment</span>
+    </div>
+    <a class="bar-btn" href="#send">Review</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- data ---------- */
+  var TREATMENTS = [
+    {id:"lipblush", group:"Lip", name:"Lip Blush", price:680,
+     desc:"Soft, diffused colour for a naturally rosy lip.",
+     options:[{id:"darklip", name:"Dark Lip Correction", price:100},
+              {id:"overlip", name:"Over Lip Line", price:120}]},
+    {id:"lipline", group:"Lip", name:"Lip Line Only", price:680,
+     desc:"Crisp definition along the lip border."},
+    {id:"natural", group:"Eyebrow", name:"Natural Brow", price:500,
+     desc:"Feather-light strokes that follow your own growth.",
+     options:[{id:"browfix", name:"Correction", price:40}]},
+    {id:"combo", group:"Eyebrow", name:"Combo Brow", price:620,
+     desc:"Hair strokes with soft shading for fuller definition.",
+     options:[{id:"browfix", name:"Correction", price:40}]},
+    {id:"shadow", group:"Eyebrow", name:"Shadow Brow", price:630,
+     desc:"Powder-soft shading with a gently defined tail.",
+     options:[{id:"browfix", name:"Correction", price:40}]},
+    {id:"browtint", group:"Eyebrow", name:"Brow Tinting / Bleaching", price:70,
+     desc:"Tint or lighten the brow hair for a fuller, cleaner shape."},
+    {id:"liner", group:"Eyeliner", name:"Eyeliner", price:610,
+     desc:"A fine line that quietly opens the eye.",
+     options:[{id:"tail", name:"Tail Extension", price:40}]},
+    {id:"aegyo", group:"Other", name:"Aegyo-sal", price:610,
+     desc:"A soft highlight beneath the eye."},
+    {id:"hairline", group:"Other", name:"Hairline", price:610,
+     desc:"A denser-looking hairline, softly blended."},
+    {id:"lashlift", group:"Other", name:"Lash Lift (Perm)", price:120,
+     desc:"A curl that lasts for weeks."}
+  ];
+  var GROUPS = ["Lip","Eyebrow","Eyeliner","Other"];
+
+  var DAYS = [
+    {d:7,  wd:"THU", label:"Thu 7 Jan"},
+    {d:8,  wd:"FRI", label:"Fri 8 Jan"},
+    {d:9,  wd:"SAT", label:"Sat 9 Jan"},
+    {d:10, wd:"SUN", label:"Sun 10 Jan"},
+    {d:11, wd:"MON", label:"Mon 11 Jan"}
+  ];
+
+  var WHATSAPP_NUMBER = "821072773429";
+
+  var TIME_HOURS = {
+    Morning:"9:00 AM – 12:00 PM",
+    Afternoon:"12:00 PM – 5:00 PM",
+    Evening:"5:00 PM – 8:00 PM · Last slot 8:00 PM"
+  };
+
+  /* ---------- state ---------- */
+  var sel = {};              /* treatmentId -> {optionId:true} */
+  var timeSel = {};          /* "Afternoon" / "Evening" -> true */
+  var date1 = null, date2 = null;
+  var gender = null, found = null, med = null;
+  var photos = [];           /* {url, name} */
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- build treatments ---------- */
+  var listEl = $("treatList");
+  GROUPS.forEach(function(g){
+    var head = document.createElement("p");
+    head.className = "grp";
+    head.textContent = g === "Other" ? "Other Treatments" : g + (g === "Eyebrow" ? "" : " Treatments");
+    listEl.appendChild(head);
+
+    TREATMENTS.filter(function(t){ return t.group === g; }).forEach(function(t){
+      var card = document.createElement("div");
+      card.className = "treat";
+      card.setAttribute("data-id", t.id);
+      card.setAttribute("data-sel", "0");
+
+      var opts = "";
+      if (t.options) {
+        opts = '<div class="t-opts">' + t.options.map(function(o){
+          return '<button type="button" class="chip opt" data-opt="' + o.id +
+                 '" aria-pressed="false">' + o.name + ' <b>+A$' + o.price + '</b></button>';
+        }).join("") + '</div>';
+      }
+
+      card.innerHTML =
+        '<button type="button" class="t-head" aria-pressed="false">' +
+          '<span class="t-name">' + t.name + '</span>' +
+          '<span class="t-price">A$' + t.price + '</span>' +
+          '<span class="t-desc">' + t.desc + '</span>' +
+          '<span class="t-tick" aria-hidden="true">✓</span>' +
+        '</button>' + opts;
+
+      listEl.appendChild(card);
+
+      card.querySelector(".t-head").addEventListener("click", function(){
+        if (sel[t.id]) { delete sel[t.id]; }
+        else { sel[t.id] = {}; }
+        card.setAttribute("data-sel", sel[t.id] ? "1" : "0");
+        card.querySelector(".t-head").setAttribute("aria-pressed", sel[t.id] ? "true" : "false");
+        card.querySelectorAll(".opt").forEach(function(b){
+          b.setAttribute("aria-pressed", sel[t.id] && sel[t.id][b.getAttribute("data-opt")] ? "true" : "false");
+        });
+        render();
+      });
+
+      card.querySelectorAll(".opt").forEach(function(b){
+        b.addEventListener("click", function(ev){
+          ev.stopPropagation();
+          var oid = b.getAttribute("data-opt");
+          if (!sel[t.id]) return;
+          if (sel[t.id][oid]) delete sel[t.id][oid];
+          else sel[t.id][oid] = true;
+          b.setAttribute("aria-pressed", sel[t.id][oid] ? "true" : "false");
+          render();
+        });
+      });
+    });
+  });
+
+  /* ---------- build dates ---------- */
+  function buildDays(container, which){
+    DAYS.forEach(function(d){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "day";
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("data-d", d.d);
+      b.innerHTML = "<span>" + d.wd + "</span><b>" + d.d + "</b>";
+      b.addEventListener("click", function(){
+        if (which === 1) { date1 = (date1 === d.d) ? null : d.d; }
+        else { date2 = (date2 === d.d) ? null : d.d; }
+        if (date1 && date2 && date1 === date2) {
+          if (which === 1) { date2 = null; } else { date1 = null; }
+        }
+        paintDays();
+        render();
+      });
+      container.appendChild(b);
+    });
+  }
+  function paintDays(){
+    [["days1", date1], ["days2", date2]].forEach(function(pair){
+      $(pair[0]).querySelectorAll(".day").forEach(function(b){
+        b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-d")) === pair[1]));
+      });
+    });
+  }
+  buildDays($("days1"), 1);
+  buildDays($("days2"), 2);
+
+  /* ---------- times ---------- */
+  document.querySelectorAll(".time").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = b.getAttribute("data-time");
+      if (timeSel[t]) delete timeSel[t]; else timeSel[t] = true;
+      b.setAttribute("aria-pressed", timeSel[t] ? "true" : "false");
+      render();
+    });
+  });
+
+  /* ---------- simple chip groups ---------- */
+  function chipGroup(el, key, cb){
+    el.querySelectorAll(".chip").forEach(function(b){
+      b.addEventListener("click", function(){
+        var v = b.getAttribute("data-" + key);
+        var cur = (key === "gender") ? gender : (key === "found" ? found : med);
+        var next = (cur === v) ? null : v;
+        if (key === "gender") gender = next;
+        else if (key === "found") found = next;
+        else med = next;
+        el.querySelectorAll(".chip").forEach(function(x){
+          x.setAttribute("aria-pressed", String(x.getAttribute("data-" + key) === next));
+        });
+        if (cb) cb(next);
+        render();
+      });
+    });
+  }
+  chipGroup($("genderChips"), "gender");
+  chipGroup($("foundChips"), "found", function(v){
+    var o = $("foundOther");
+    o.hidden = (v !== "Other");
+    if (v !== "Other") o.value = "";
+  });
+  chipGroup($("medChips"), "med", function(v){
+    $("medBox").hidden = (v !== "Yes");
+    if (v !== "Yes") $("medText").value = "";
+  });
+
+  /* ---------- photos ---------- */
+  $("photoInput").addEventListener("change", function(e){
+    var files = e.target.files || [];
+    Array.prototype.forEach.call(files, function(f){
+      if (!/^image\//.test(f.type)) return;
+      var url = URL.createObjectURL(f);
+      photos.push({url:url, name:f.name || "photo"});
+      var t = document.createElement("div");
+      t.className = "thumb";
+      var img = document.createElement("img");
+      img.src = url; img.alt = "Bare-face photo";
+      var rm = document.createElement("button");
+      rm.type = "button"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remove photo");
+      rm.addEventListener("click", function(){
+        photos = photos.filter(function(p){ return p.url !== url; });
+        URL.revokeObjectURL(url);
+        t.remove();
+        buildText();
+      });
+      t.appendChild(img); t.appendChild(rm);
+      $("thumbs").appendChild(t);
+    });
+    e.target.value = "";
+    buildText();
+  });
+
+  /* ---------- compute ---------- */
+  function compute(){
+    var count = 0, subtotal = 0, lines = [];
+    TREATMENTS.forEach(function(t){
+      if (!sel[t.id]) return;
+      count++;
+      var line = {name:t.name, price:t.price, opts:[]};
+      subtotal += t.price;
+      if (t.options) {
+        t.options.forEach(function(o){
+          if (sel[t.id][o.id]) { line.opts.push(o); subtotal += o.price; }
+        });
+      }
+      lines.push(line);
+    });
+    var discount = count >= 3 ? 40 : (count === 2 ? 20 : 0);
+    return {
+      count:count,
+      subtotal:subtotal,
+      discount:discount,
+      total:subtotal - discount,
+      lines:lines
+    };
+  }
+
+  function money(n){ return "A$" + n.toLocaleString("en-AU"); }
+
+  /* ---------- render ---------- */
+  function render(){
+    var c = compute();
+
+    $("estCount").textContent = c.count === 0 ? "—" : (c.count === 1 ? "1 treatment" : c.count + " treatments");
+    $("estSub").textContent = money(c.subtotal);
+    $("estTotal").textContent = money(c.total);
+    $("estSaveRow").hidden = c.discount === 0;
+    $("estSave").textContent = "−" + money(c.discount);
+
+    $("barTotal").textContent = money(c.total);
+    var saveTxt = c.count === 0
+      ? "Select a treatment"
+      : (c.discount ? "Includes −" + money(c.discount) + " multi-treatment saving" : (c.count === 1 ? "Add a second treatment to save A$20" : ""));
+    $("barSave").textContent = saveTxt;
+    $("bar").setAttribute("data-on", c.count > 0 ? "1" : "0");
+
+    buildText();
+  }
+
+  /* ---------- text builder ---------- */
+  function dateLabel(n){
+    if (!n) return "—";
+    for (var i = 0; i < DAYS.length; i++) if (DAYS[i].d === n) return DAYS[i].label;
+    return "—";
+  }
+
+  function prettyDate(v){
+    if (!v) return "—";
+    var p = v.split("-");
+    if (p.length !== 3) return v;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) return v;
+    try {
+      return d.toLocaleDateString("en-AU", {day:"numeric", month:"short", year:"numeric"});
+    } catch (err) { return v; }
+  }
+
+  function buildText(){
+    var c = compute();
+    var L = [];
+    L.push("SHU:RANG BROW — SYDNEY POP-UP");
+    L.push("Chatswood · 7 Railway St, Chatswood NSW 2067");
+    L.push("Available dates: Jan 7 – Jan 11, 2027");
+    L.push("");
+    L.push("BOOKING REQUEST");
+    L.push("Name: " + ($("fname").value.trim() || "—"));
+    L.push("Gender: " + (gender || "—"));
+    L.push("Date of birth: " + prettyDate($("dob").value));
+    L.push("Contact (WhatsApp / Mobile): " + ($("phone").value.trim() || "—"));
+    var foundTxt = found || "—";
+    if (found === "Other" && $("foundOther").value.trim()) foundTxt = $("foundOther").value.trim();
+    L.push("Found us via: " + foundTxt);
+    L.push("");
+    L.push("TREATMENTS");
+    if (!c.count) {
+      L.push("• (to be chosen)");
+    } else {
+      c.lines.forEach(function(l, i){
+        L.push((i + 1) + ". " + l.name + " — A$" + l.price);
+        l.opts.forEach(function(o){ L.push("   + " + o.name + " — A$" + o.price); });
+      });
+      L.push("Subtotal: A$" + c.subtotal);
+      if (c.discount) L.push("Multi-treatment saving: −A$" + c.discount);
+      L.push("Estimated total: A$" + c.total);
+      L.push("Deposit: details to follow — booking confirmed once the deposit is received");
+    }
+    L.push("");
+    L.push("PREFERRED TIME");
+    L.push("Date (1st choice): " + dateLabel(date1));
+    L.push("Date (2nd choice): " + dateLabel(date2));
+    var ts = Object.keys(timeSel).map(function(k){ return k + " (" + TIME_HOURS[k] + ")"; });
+    L.push("Time window: " + (ts.length ? ts.join(" or ") : "—"));
+    L.push("Operating hours: 9:00 AM – 8:00 PM (last appointment at 8:00 PM)");
+    L.push("");
+    L.push("NOTES");
+    var medTxt = med || "—";
+    if (med === "Yes") medTxt = "Yes — " + ($("medText").value.trim() || "(details to follow)");
+    L.push("Medication: " + medTxt);
+    L.push("Bare-face photos: " + (photos.length ? photos.length + " attached — I will send them in this chat" : "to follow"));
+    L.push("Same-day booking: please tell me about the same-day discount — I may be able to confirm on the day I inquire.");
+    var body = L.join("\n");
+
+    $("copyText").textContent = body;
+
+    var waHref = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(body);
+    $("waBtn").setAttribute("href", waHref);
+    $("waBtn").setAttribute("data-href", waHref);
+    return body;
+  }
+
+  /* ---------- copy ---------- */
+  function selectCardText(){
+    try {
+      var pre = $("copyText");
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(range);
+    } catch (err) {}
+  }
+
+  $("copyBtn").addEventListener("click", function(){
+    var body = buildText();
+    var card = $("copyCard");
+    card.hidden = false;
+    $("copyHint").hidden = true;
+    $("copyState").textContent = "…";
+    $("copyState").style.color = "var(--muted)";
+
+    var warn = $("warn");
+    if (!$("fname").value.trim() || compute().count === 0) {
+      warn.hidden = false;
+      warn.textContent = "Add your name and at least one treatment so we can reply with your slot.";
+    } else {
+      warn.hidden = true;
+    }
+
+    var ok = function(){
+      $("copyState").textContent = "Copied";
+      $("copyState").style.color = "var(--gold-deep)";
+      $("copyHint").hidden = true;
+    };
+
+    /* on the phone screen navigator.clipboard is refused, so execCommand is the real path */
+    var fallback = function(){
+      var copied = false;
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = body;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, body.length);
+        copied = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (err) { copied = false; }
+
+      if (copied) { ok(); }
+      else {
+        $("copyState").textContent = "Ready to copy";
+        $("copyHint").hidden = false;
+        selectCardText();
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(body).then(ok, fallback);
+      } catch (err) { fallback(); }
+    } else {
+      fallback();
+    }
+
+    card.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  /* WhatsApp: refresh href right before leaving, in case anything changed */
+  $("waBtn").addEventListener("pointerdown", function(){
+    buildText();
+  });
+  $("waBtn").addEventListener("click", function(){
+    buildText();
+  });
+
+  /* ---------- inputs ---------- */
+  ["fname","dob","phone","foundOther","medText"].forEach(function(id){
+    var el = $(id);
+    el.addEventListener("input", buildText);
+    el.addEventListener("change", buildText);
+  });
+
+  /* ---------- reset ---------- */
+  $("resetBtn").addEventListener("click", function(){
+    sel = {}; timeSel = {}; date1 = null; date2 = null;
+    gender = null; found = null; med = null;
+    photos.forEach(function(p){ URL.revokeObjectURL(p.url); });
+    photos = [];
+    document.querySelectorAll(".treat").forEach(function(card){
+      card.setAttribute("data-sel","0");
+      card.querySelector(".t-head").setAttribute("aria-pressed","false");
+      card.querySelectorAll(".opt").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    });
+    paintDays();
+    document.querySelectorAll(".time").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    document.querySelectorAll("#genderChips .chip, #foundChips .chip, #medChips .chip").forEach(function(b){
+      b.setAttribute("aria-pressed","false");
+    });
+    ["fname","dob","phone","foundOther","medText"].forEach(function(id){ $(id).value = ""; });
+    $("foundOther").hidden = true;
+    $("medBox").hidden = true;
+    $("thumbs").innerHTML = "";
+    $("copyCard").hidden = true;
+    $("warn").hidden = true;
+    render();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ---------- start ---------- */
+  render();
+})();
+</script>
+</body>
+</html>
