@@ -1229,7 +1229,9 @@ footer{
 
     openBtn.addEventListener("click", openLb);
     closeBtn.addEventListener("click", closeLb);
-    lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
+    lb.addEventListener("click", function(e){
+      if (e.target === lb || e.target === scroll) closeLb();
+    });
     img.addEventListener("click", function(e){
       e.stopPropagation();
       var zoomed = img.classList.toggle("is-zoom");
