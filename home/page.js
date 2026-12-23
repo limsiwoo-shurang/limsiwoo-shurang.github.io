@@ -33,4 +33,14 @@ const step = () => {
 };
 const ask = () => { if (!on) { on = true; requestAnimationFrame(step); } };
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
+
+// 전후 사진 좌우 비교 슬라이더
+document.querySelectorAll('.pair.ba').forEach((el) => {
+  const input = el.querySelector('input[type=range]');
+  if (!input) return;
+  const sync = () => el.style.setProperty('--pos', `${input.value}%`);
+  input.addEventListener('input', sync);
+  input.addEventListener('change', sync);
+  sync();
+});
 }
