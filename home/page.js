@@ -28,7 +28,10 @@ const draw = (t) => {
 let on = false;
 const step = () => {
   on = false;
-  if (hero && !still) hero.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / Math.max(1, hero.offsetHeight - innerHeight))).toFixed(3));
+  if (hero && !still) {
+    const span = Math.max(innerHeight * 0.85, hero.offsetHeight - innerHeight);
+    hero.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / span)).toFixed(4));
+  }
   if (cv) { const b = say.getBoundingClientRect(); if (b.top < innerHeight && b.bottom > 0) draw(still ? 0 : (innerHeight - b.top) / innerHeight); }
 };
 const ask = () => { if (!on) { on = true; requestAnimationFrame(step); } };

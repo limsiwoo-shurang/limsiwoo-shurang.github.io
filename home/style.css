@@ -23,11 +23,11 @@ header nav a{text-decoration:none;padding:8px 0}header nav a:not(.en){display:no
 .hero{padding:0;height:165svh;--p:0}
 .stick{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}
 .hero .ph{position:absolute;inset:56px 0 auto;height:min(38svh,88vw);overflow:hidden}
-.hero .ph img{height:100%;object-position:50% 34%;transform:scale(calc(1 + var(--p)*.22));transform-origin:55% 34%}
+.hero .ph img{height:100%;object-position:50% 34%;transform:scale(calc(1 + var(--p)*.12));transform-origin:55% 34%;transition:transform .28s cubic-bezier(.22,1,.36,1);will-change:transform}
 .name{position:absolute;z-index:2;left:0;right:0;top:calc(56px + min(38svh,88vw) - .56em);font:400 min(24vw,12svh)/1 var(--lat);letter-spacing:-.05em;color:var(--cr);transform:rotate(-8deg);white-space:nowrap;text-align:center;mix-blend-mode:normal;pointer-events:none}
-.name span{display:inline-block;color:var(--br)}
-.name .a{transform:translateX(calc(var(--p)*-34vw))}
-.name .b{font:italic 400 .86em/1 var(--ita);letter-spacing:-.07em;transform:translateX(calc(var(--p)*34vw))}
+.name span{display:inline-block;color:var(--br);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.name .a{transform:translateX(calc(var(--p)*-10vw))}
+.name .b{font:italic 400 .86em/1 var(--ita);letter-spacing:-.07em;transform:translateX(calc(var(--p)*10vw))}
 .hero .t{position:absolute;z-index:3;inset:auto var(--g) calc(74px + env(safe-area-inset-bottom,0px))}
 h1{font:300 clamp(25px,6.8vw,48px)/1.36 var(--ser);letter-spacing:-.055em}
 .hero .t p{color:var(--tp);margin-top:6px;font-size:15px}
@@ -129,6 +129,7 @@ footer{padding:44px var(--g);text-align:center;color:var(--tp);font-size:14px}fo
 .stick{position:relative;height:auto;min-height:auto;overflow:visible;display:flex;flex-direction:column;padding-top:56px}
 .hero .ph{position:relative;inset:auto;height:min(42svh,94vw);width:100%}
 .name{position:relative;top:auto;left:auto;right:auto;margin-top:-.58em;margin-bottom:14px;font-size:min(22vw,11svh);transform:rotate(-7deg)}
+.name .a,.name .b{transform:none!important}
 .hero .t{position:relative;inset:auto;padding:4px var(--g) 36px}
 }
 @media(min-width:800px){
