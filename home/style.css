@@ -124,6 +124,13 @@ footer{padding:44px var(--g);text-align:center;color:var(--tp);font-size:14px}fo
 .bar a{display:flex;align-items:center;justify-content:center;min-height:60px;padding-bottom:env(safe-area-inset-bottom,0px);text-decoration:none;font-weight:600;background:var(--cr);border-top:1px solid var(--ln)}
 .bar a:last-child{background:var(--br);color:var(--cr)}
 
+@media(max-width:799px){
+.hero{height:auto;padding-bottom:0}
+.stick{position:relative;height:auto;min-height:auto;overflow:visible;display:flex;flex-direction:column;padding-top:56px}
+.hero .ph{position:relative;inset:auto;height:min(42svh,94vw);width:100%}
+.name{position:relative;top:auto;left:auto;right:auto;margin-top:-.58em;margin-bottom:14px;font-size:min(22vw,11svh);transform:rotate(-7deg)}
+.hero .t{position:relative;inset:auto;padding:4px var(--g) 36px}
+}
 @media(min-width:800px){
 header nav a:not(.en){display:block}
 h1{font-size:min(6vw,4.8svh)}
